@@ -18,7 +18,7 @@ from PIL import Image
 
 from modules import paths, shared
 
-from . import facemodel, models, ortenv, pipeline, runtime
+from . import facemodel, models, ortenv, pipeline, presets, runtime
 
 SECTION = ("visage", "Visage")
 
@@ -270,10 +270,7 @@ def refine_settings_from_p(p, index: int, steps: int, prompt: str, negative: str
 
 def _preset_img2img_defaults() -> dict:
     """The current UI preset's img2img sampler, scheduler, steps and CFG (Forge Neo stores them per preset)."""
-    preset = getattr(shared.opts, "forge_preset", "") or ""
-    get = lambda name, default: getattr(shared.opts, f"{preset}_i2i_{name}", default)  # noqa: E731
-    return {"sampler": get("sampler", "Euler"), "scheduler": get("scheduler", "Simple"), "steps": get("step", 20),
-            "cfg": get("cfg", 7.0), "dcfg": get("dcfg", 3.0)}
+    return presets.img2img_defaults(shared.opts, presets.registry())
 
 
 def picture_infotext(image: Image.Image) -> dict:
