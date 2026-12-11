@@ -1,5 +1,19 @@
 # PROJECT_LOG
 
+## 2026-12-11 — the UI preset's img2img values on Forge Neo's new preset system
+
+- Forge Neo PR #1680 (Haoming02/sd-webui-forge-classic) rewrote the presets: `opts.forge_preset` is now the preset's
+  name ("Anima", "Z-Image-Turbo", or one made in the Preset Editor, Settings > System), several presets can share an
+  architecture, and the per-arch Settings options (`{arch}_i2i_sampler`, `_scheduler`, `_step`, `_cfg`, `_dcfg`) are
+  gone: the values are in `modules_forge.main_entry.ALL_PRESETS[name].i2i` (a `Sampling`).
+- Extras refine on a picture without PNG Info read those options and so always fell back to Euler / Simple / 20 / 7.
+- `lib_visage/presets.py`: `registry()` (ALL_PRESETS when `modules_forge.presets.register_arch` exists, else None) and
+  `img2img_defaults(opts, registry)`. `dcfg` is what the refine passes as `distilled_cfg_scale`: `i2i.dcfg` for the
+  `flux` architecture, `i2i.shift` for the others, as Forge's `_parse_cfg2`. A name not in the registry that is an
+  architecture finds a preset of it; anything else gets the old fallbacks. Older Forge Neo: the old options, unchanged.
+- Checked against the real post-PR `modules_forge/presets.py` + `presets/builtin.json` (Flux.1-Dev → Euler/Beta/20/1.0,
+  dcfg 3.0; Z-Image-Turbo → Euler/Beta/9/1.0, shift 9.0).
+
 ## 2026-11-19 — 0.5.1, full Extras panel and refine skin texture (issue #2)
 
 - Report (Blueblizard): faces that fill a 1920x1080 Flux picture come out blurry; detection size 1024, pixel boost

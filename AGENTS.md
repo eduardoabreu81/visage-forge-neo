@@ -28,6 +28,7 @@ lib_visage/           core package, importable without Forge
   forge.py            Forge glue: settings, paths, image conversion, identity cache, refine pass
   panel.py            Forge glue: the Visage panel (Gradio), shared by scripts/visage.py and visage_extras.py; ARG_KEYS
   refine_args.py      Extras refine settings: panel field, then the picture's PNG Info, then the UI preset
+  presets.py          the UI preset's img2img values: Forge Neo's preset registry (by name) or the old per-arch options
 scripts/
   visage.py           AlwaysVisible script (txt2img / img2img UI and hooks)
   visage_extras.py    Extras tab postprocessing (the same panel, plus Mode and the refine sampler / CFG / seed)
@@ -38,6 +39,7 @@ lib_visage/safety.py  optional SFW filter
 lib_visage/preview.py annotated face previews
 tools/sfw_check.py    measure the SFW filter on a local folder
 tests/test_core.py    unit tests, plus model tests when VISAGE_MODELS_DIR and VISAGE_TEST_IMAGES are set
+tests/test_presets.py the UI preset's img2img values on both Forge Neo preset systems (stand-ins)
 ```
 
 ## Invariants (do not break)

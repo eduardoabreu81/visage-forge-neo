@@ -160,7 +160,7 @@ The face swap extensions people used with A1111 depend on `insightface`. Older v
 
 ### 🧰 Forge Integration
 
-- **Extras tab**: the full Visage panel for any picture, including batches: swap or only restore faces, every mask and restore option, saving and blending face models, and refine with the loaded checkpoint. Refine fields you leave empty take the prompt, sampler, steps, CFG and seed from the picture's PNG Info, or from your UI preset when the picture has none
+- **Extras tab**: the full Visage panel for any picture, including batches: swap or only restore faces, every mask and restore option, saving and blending face models, and refine with the loaded checkpoint. Refine fields you leave empty take the prompt, sampler, steps, CFG and seed from the picture's PNG Info, or from your UI preset's img2img values when the picture has none (set in Forge Neo's **Preset Editor**, Settings > System; on an older Forge Neo, in the Settings page named after the preset)
 - **PNG Info / Send to** restores the Visage settings (the source face is not stored in the picture)
 - **X/Y/Z plot** axes: swap model, identity strength, pixel boost, face restorer, restorer visibility, refine denoise, refine skin texture and target faces
 - **REST API** under `/visage/v1/`
