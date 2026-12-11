@@ -8,7 +8,7 @@
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.5.1-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.5.2-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
 ![Status](https://img.shields.io/badge/Status-Preview-orange)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
@@ -46,6 +46,10 @@ It is **ONNX only**: no insightface, no extra packages that fight over onnxrunti
 ---
 
 ## 🆕 What's New
+
+### v0.5.2 - Forge Neo's New Presets
+
+- **Extras refine follows the UI preset again** - on a Forge Neo with the [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680), a refine with empty fields fell back to Euler, Simple, 20 steps, CFG 7; it now takes the selected preset's img2img values, presets of your own from the **Preset Editor** included
 
 ### v0.5.1 - Full Extras Panel and Sharp Close-ups
 
