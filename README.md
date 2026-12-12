@@ -63,36 +63,7 @@ It is **ONNX only**: no insightface, no extra packages that fight over onnxrunti
 - **GPU is one click away**: set **Settings → Visage → Device** to **GPU**. Visage downloads the right onnxruntime for your card into its own folder and runs it next to Forge, without touching Forge's packages
 - **Unload models** and switching back to the CPU free all the VRAM Visage used
 
-### v0.4.0 - NVIDIA GPU and Full Beards
-
-- **Runs on NVIDIA GPUs**: tested on an RTX 2070, about 5 times faster than on the CPU
-- **Tells you when the GPU is not used**: if your Forge has the CPU-only onnxruntime and an NVIDIA card, Visage says so at startup and shows the two commands that fix it
-- **Installs the right GPU build**: on a fresh install it picks the onnxruntime-gpu that matches your Forge's CUDA version (12 or 13)
-- **inswapper and ReSwapper no longer fail** with a `protobuf` / `runtime_version` error on some Forge installs
-- **Refine can carry a full beard over**: extend the refine area below the jaw and describe the beard in the refine prompt
-- **Likeness guard**: if a restorer makes the face look less like the source than the limit you set, Visage lowers the restorer strength for that face
-- **Works with DLSS 5 and other image enhancers**: Visage now swaps before extensions that enhance or upscale the finished picture, so they also improve the new face
-
-### v0.3.0 - Integrity, PNG Info and X/Y/Z
-
-- **Pinned SHA-256 for every model**: a download that does not match is discarded, and **Models → Verify** re-checks the files on disk
-- **PNG Info / Send to** restores the Visage panel: swap model, strength, faces, boost, restorer and refine
-- **X/Y/Z plot axes**: compare swap models, strength, pixel boost, restorers or refine denoise in one grid
-
-### v0.2.0 - More Swap Models and an Optional SFW Filter
-
-- **AlphaFace, GHOST 1/2/3, SimSwap 256/512 and HiFiFace** join HyperSwap, inswapper and ReSwapper
-- **Optional SFW filter**, off by default: when you turn it on, it skips or blurs images that at least two of three NSFW models flag
-
-### v0.1.1 - Previews and Refine Fix
-
-- **Face indexes preview** and **Try swap** on a test image, without generating
-- **Swap again after refining**: keeps the identity when the refine pass runs on turbo models
-- **Identity match** in the console: how close each swapped face is to its source
-
-### v0.1.0 - First Release
-
-- Face swap, face restore and checkpoint refine for Forge Neo, ONNX only
+Full version history: [Changelog](https://github.com/eduardoabreu81/visage-forge-neo/wiki/Changelog) on the wiki.
 
 ---
 
