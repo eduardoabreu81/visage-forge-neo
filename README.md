@@ -7,22 +7,23 @@
 <div align="center">
 
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
-[![Gradio](https://img.shields.io/badge/Gradio-4.40.0-orange)](https://gradio.app/)
+[![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
+[![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
 [![Version](https://img.shields.io/badge/Version-0.5.2-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
 ![Status](https://img.shields.io/badge/Status-Preview-orange)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
-> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)**
+> **Extension for [Stable Diffusion WebUI Forge - Neo](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo) and [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge)**
 
 </div>
 
-Swap, restore and refine faces inside Forge Neo. Visage works in txt2img, img2img and the Extras tab, using the Generate button you already know.
-It is **ONNX only**: no insightface, no extra packages that fight over onnxruntime, and no second Python to install. It runs on the Python 3.13 that Forge Neo ships with.
+Swap, restore and refine faces inside Forge Neo or reForge. Visage works in txt2img, img2img and the Extras tab, using the Generate button you already know.
+It is **ONNX only**: no insightface, no extra packages that fight over onnxruntime, and no second Python to install. It runs on the Python 3.13 that Forge Neo ships with, and on reForge's Python 3.12.
 
 <p align="center"><img src=".github/images/swap-fisherman.jpg" alt="Source: an older man with a white beard. Generated: a younger fisherman in a yellow raincoat. With Visage: the fisherman with the older man's face, plus a close-up of the face before and after" width="760"></p>
 
 > [!Important]
-> **Preview.** Tested end to end inside Forge Neo 2.30 (txt2img, img2img, batch, Extras, X/Y/Z, API), on CPU and on an NVIDIA RTX 2070. Please [report what you find](https://github.com/eduardoabreu81/visage-forge-neo/issues).
+> **Preview.** Tested end to end inside Forge Neo 2.30 (txt2img, img2img, batch, Extras, X/Y/Z, API), on CPU and on an NVIDIA RTX 2070. On reForge (Gradio 6), swap and refine in txt2img and the API were tested on the RTX 2070. Please [report what you find](https://github.com/eduardoabreu81/visage-forge-neo/issues).
 
 > [!Note]
 > Every face in this README was generated. None of them shows a real person.
@@ -165,7 +166,7 @@ The number under each picture is how close the face is to the source (1.0 would 
 
 ## 📦 Installation
 
-1. Open Forge Neo WebUI
+1. Open Forge Neo or reForge
 2. Go to **Extensions** → **Install from URL**
 3. Paste: `https://github.com/eduardoabreu81/visage-forge-neo`
 4. Click **Install** and restart the WebUI
@@ -186,7 +187,7 @@ To keep the models somewhere else, start Forge with `--visage-models-dir D:\mode
 To pick another onnxruntime package for the GPU, set the `VISAGE_ORT_PACKAGE` environment variable before starting Forge.
 
 > [!Note]
-> Tested on Forge Neo 2.31 with Python 3.13 on the CPU, and with the GPU option on an AMD RX 7600M XT (DirectML). Earlier versions were tested on an RTX 2070 with onnxruntime-gpu 1.31.
+> Tested on Forge Neo 2.31 with Python 3.13 on the CPU, and with the GPU option on an AMD RX 7600M XT (DirectML). Earlier versions were tested on an RTX 2070 with onnxruntime-gpu 1.31. On reForge, Visage was tested on the CPU with the onnxruntime reForge already has.
 
 ---
 
