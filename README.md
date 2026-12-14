@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.6.0-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.6.1-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
 ![Status](https://img.shields.io/badge/Status-Preview-orange)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
@@ -47,6 +47,11 @@ It is **ONNX only**: no insightface, no extra packages that fight over onnxrunti
 ---
 
 ## 🆕 What's New
+
+### v0.6.1 - Quieter reForge Console
+
+- **No "not verified with third-party scripts" notice for Visage on reForge** - reForge named it on every generation of a family it has not verified; Visage works on the finished picture and refines with the loaded checkpoint, so it runs the same on every model
+- Forge Neo works as before
 
 ### v0.6.0 - Runs On reForge
 
