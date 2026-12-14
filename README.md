@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.5.2-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.6.0-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
 ![Status](https://img.shields.io/badge/Status-Preview-orange)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
@@ -48,21 +48,12 @@ It is **ONNX only**: no insightface, no extra packages that fight over onnxrunti
 
 ## 🆕 What's New
 
-### v0.5.2 - Forge Neo's New Presets
+### v0.6.0 - Runs On reForge
 
-- **Extras refine follows the UI preset again** - on a Forge Neo with the [presets update](https://github.com/Haoming02/sd-webui-forge-classic/pull/1680), a refine with empty fields fell back to Euler, Simple, 20 steps, CFG 7; it now takes the selected preset's img2img values, presets of your own from the **Preset Editor** included
-
-### v0.5.1 - Full Extras Panel and Sharp Close-ups
-
-- **The Extras tab has the full Visage panel**: every source type, detection, mask and restore option, face models, and refine with the loaded checkpoint. Refine fields you leave empty take the settings from the picture's PNG Info
-- **Sharp skin on large faces**: in **Refine**, the new **Keep the refine's skin texture** option keeps the identity from the swap and the pores, stubble and lashes from the refine, so a face that fills a close-up no longer comes out soft
-
-### v0.5.0 - CPU by Default, GPU When You Want It
-
-- **Visage no longer installs anything into Forge's Python environment**: it uses whatever onnxruntime Forge already has, so it cannot clash with other extensions
-- **Runs on the CPU by default**: it works on every machine and leaves all the VRAM to your checkpoint
-- **GPU is one click away**: set **Settings → Visage → Device** to **GPU**. Visage downloads the right onnxruntime for your card into its own folder and runs it next to Forge, without touching Forge's packages
-- **Unload models** and switching back to the CPU free all the VRAM Visage used
+- **Works on reForge** - face swap, restore and refine in txt2img and through the API now work on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 6), with the onnxruntime reForge already has and the models folder of your choice (**Settings → Visage → Models folder**, so a Forge Neo install can share its models)
+- **Refine no longer fails silently on reForge** - the refine pass came out as the plain swap there; it now blends the new face into the scene as it does on Forge Neo
+- **The infotext tells the truth** - when a refine fails, the picture's generation info no longer says it was refined
+- Forge Neo works as before
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/visage-forge-neo/wiki/Changelog) on the wiki.
 
