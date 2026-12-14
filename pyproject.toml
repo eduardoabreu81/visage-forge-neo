@@ -9,3 +9,7 @@ line-length = 140
 [tool.ruff.lint.per-file-ignores]
 # scripts put the extension root on sys.path before importing lib_visage
 "scripts/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+# runtime/ holds the onnxruntime builds Visage downloads, with their own test files
+testpaths = ["tests"]
