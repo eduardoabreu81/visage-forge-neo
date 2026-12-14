@@ -83,3 +83,33 @@ def test_arg_keys_order_is_unchanged():
 
 def test_extras_keys_do_not_clash_with_arg_keys():
     assert not set(_panel_list("EXTRAS_KEYS")) & set(_panel_list("ARG_KEYS"))
+
+
+def test_processing_kwargs_leave_out_what_the_webui_lacks():
+    import dataclasses
+
+    @dataclasses.dataclass
+    class ReForgeImg2Img:  # reForge: no distilled CFG
+        prompt: str = ""
+        steps: int = 20
+
+    @dataclasses.dataclass
+    class ForgeNeoImg2Img(ReForgeImg2Img):
+        distilled_cfg_scale: float = 3.5
+
+    given = {"prompt": "a face", "steps": 8, "distilled_cfg_scale": 3.0}
+    assert refine_args.processing_kwargs(ReForgeImg2Img, given) == {"prompt": "a face", "steps": 8}
+    assert refine_args.processing_kwargs(ForgeNeoImg2Img, given) == given
+    ReForgeImg2Img(**refine_args.processing_kwargs(ReForgeImg2Img, given))  # no TypeError
+    # anything else wrong still fails loudly instead of being dropped
+    assert "typo" in refine_args.processing_kwargs(ReForgeImg2Img, dict(given, typo=1))
+
+
+def test_image_index_on_forge_neo_and_reforge():
+    from types import SimpleNamespace as NS
+
+    # Forge Neo hands the index; reForge only the picture, with p.batch_index set (A1111's way)
+    assert refine_args.image_index(NS(batch_index=0, iteration=3, batch_size=4), NS(image=None, index=5)) == 5
+    assert refine_args.image_index(NS(batch_index=1, iteration=2, batch_size=4), NS(image=None)) == 9
+    assert refine_args.image_index(NS(), NS(image=None)) == 0
+

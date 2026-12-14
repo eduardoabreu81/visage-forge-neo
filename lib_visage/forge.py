@@ -311,7 +311,10 @@ def refine(settings: RefineSettings, image: Image.Image, face_mask: np.ndarray, 
     mask = extend_mask_down(mask, extend_down)
     mask_img = Image.fromarray(mask, mode="L")
 
-    i2i = StableDiffusionProcessingImg2Img(
+    from .refine_args import processing_kwargs
+
+    # reForge has no distilled CFG setting: processing_kwargs leaves it out there
+    i2i = StableDiffusionProcessingImg2Img(**processing_kwargs(StableDiffusionProcessingImg2Img, dict(
         sd_model=shared.sd_model,
         outpath_samples=settings.outpath_samples,
         outpath_grids=settings.outpath_grids,
@@ -344,7 +347,7 @@ def refine(settings: RefineSettings, image: Image.Image, face_mask: np.ndarray, 
         inpaint_full_res_padding=int(padding),
         inpainting_mask_invert=0,
         override_settings={},
-    )
+    )))
     i2i.scripts = None
     i2i.script_args = []
     i2i._visage_nested = True

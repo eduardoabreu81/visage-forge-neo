@@ -64,3 +64,35 @@ def resolve(fields: dict, info: dict | None, preset: dict | None) -> dict:
 
     out["sources"] = sources
     return out
+
+
+# Processing settings that only some WebUIs have: Forge Neo's distilled CFG (Shift on flow models); reForge's
+# StableDiffusionProcessing has no such field, and passing it makes creating the refine img2img fail
+OPTIONAL_PROCESSING_KEYS = ("distilled_cfg_scale",)
+
+
+def processing_kwargs(cls, kwargs: dict) -> dict:
+    """kwargs for creating the processing class cls, without the optional settings it does not take."""
+    import dataclasses
+    import inspect
+
+    try:
+        names = {f.name for f in dataclasses.fields(cls)}
+    except TypeError:
+        params = inspect.signature(cls).parameters
+        if any(p.kind == p.VAR_KEYWORD for p in params.values()):
+            return dict(kwargs)
+        names = set(params)
+    return {k: v for k, v in kwargs.items() if k in names or k not in OPTIONAL_PROCESSING_KEYS}
+
+
+def image_index(p, pp) -> int:
+    """Index of the picture postprocess_image is given, among all the job's pictures (all_prompts, all_seeds).
+
+    Forge Neo hands it as pp.index; reForge's PostprocessImageArgs has only the picture, and sets p.batch_index (the
+    picture's place in its batch) before calling the scripts, as A1111 does.
+    """
+    index = getattr(pp, "index", None)
+    if index is not None:
+        return int(index)
+    return int(getattr(p, "batch_index", 0) or 0) + int(getattr(p, "iteration", 0) or 0) * int(getattr(p, "batch_size", 1) or 1)

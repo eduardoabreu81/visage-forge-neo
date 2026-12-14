@@ -14,7 +14,7 @@ from PIL import Image
 from modules import images, script_callbacks, scripts, shared
 from modules.ui_components import InputAccordion
 
-from lib_visage import panel, pipeline, runtime
+from lib_visage import panel, pipeline, refine_args, runtime
 from lib_visage import forge as vf
 
 ARG_KEYS = panel.ARG_KEYS  # positional script args; see lib_visage/panel.py
@@ -196,14 +196,14 @@ class VisageScript(scripts.Script):
             refined = False
             if getattr(shared.opts, "visage_save_original", False) and p.save_samples():
                 try:
-                    images.save_image(original, p.outpath_samples, "", p.all_seeds[pp.index] if p.all_seeds else p.seed,
+                    images.save_image(original, p.outpath_samples, "", p.all_seeds[refine_args.image_index(p, pp)] if p.all_seeds else p.seed,
                                       p.prompt, shared.opts.samples_format, p=p, suffix="-before-visage")
                 except Exception as e:
                     print(f"[Visage] could not save the original: {e}")
             out = Image.fromarray(result.image)
             if s.get("refine") and result.face_mask is not None:
                 try:
-                    settings = vf.refine_settings_from_p(p, pp.index, int(s.get("refine_steps") or 0),
+                    settings = vf.refine_settings_from_p(p, refine_args.image_index(p, pp), int(s.get("refine_steps") or 0),
                                                          s.get("refine_prompt") or "", s.get("refine_negative") or "")
                     out = vf.refine(settings, out, result.face_mask, s.get("refine_denoise") or 0.15,
                                     int(s.get("refine_padding") or 48), float(s.get("refine_extend_down") or 0) / 100)
@@ -217,6 +217,10 @@ class VisageScript(scripts.Script):
                 except Exception as e:
                     print(f"[Visage] refine failed, keeping the plain swap: {e}")
                     traceback.print_exc()
+                    # set before the generation (process); the picture's infotext is written after this: it should not
+                    # say the face was refined
+                    for key in ("Visage refine", "Visage refine extend", "Visage refine texture"):
+                        p.extra_generation_params.pop(key, None)
             if not refined and first is not opts:  # the first pass skipped the restorer for the refine
                 out = Image.fromarray(pipeline.process(arr, idents, opts).image)
             out.info = dict(original.info)
