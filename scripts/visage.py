@@ -14,7 +14,7 @@ from PIL import Image
 from modules import images, script_callbacks, scripts, shared
 from modules.ui_components import InputAccordion
 
-from lib_visage import panel, pipeline, refine_args, runtime
+from lib_visage import panel, pipeline, refine_args, reforge, runtime
 from lib_visage import forge as vf
 
 ARG_KEYS = panel.ARG_KEYS  # positional script args; see lib_visage/panel.py
@@ -247,6 +247,9 @@ def _startup_notice(*_):
     if note:
         print(f"[Visage] {note.removeprefix('Visage: ')}")
 
+
+# reForge: no "not verified with third-party scripts" notice naming Visage on every generation
+reforge.mark_verified()
 
 script_callbacks.on_ui_settings(vf.register_settings)
 script_callbacks.on_app_started(_startup_notice)
