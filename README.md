@@ -9,7 +9,7 @@
 [![Forge Neo](https://img.shields.io/badge/Forge-Neo-blue)](https://github.com/Haoming02/sd-webui-forge-classic/tree/neo)
 [![reForge](https://img.shields.io/badge/reForge-Gradio_6-blue)](https://github.com/Panchovix/stable-diffusion-webui-reForge)
 [![Gradio](https://img.shields.io/badge/Gradio-4.40_%7C_6-orange)](https://gradio.app/)
-[![Version](https://img.shields.io/badge/Version-0.6.2-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
+[![Version](https://img.shields.io/badge/Version-0.6.3-brightgreen)](https://github.com/eduardoabreu81/visage-forge-neo)
 ![Status](https://img.shields.io/badge/Status-Preview-orange)
 [![License](https://img.shields.io/badge/License-AGPL--3.0-green.svg)](LICENSE)
 
@@ -48,20 +48,11 @@ It is **ONNX only**: no insightface, no extra packages that fight over onnxrunti
 
 ## 🆕 What's New
 
-### v0.6.2 - Off reForge's Verified List
+### v0.6.3 - Refine Fixed With Enable Reference On
 
-- **Off reForge's list of verified scripts** - the extension no longer adds itself to it, so reForge decides which scripts it has verified. reForge's notice about scripts not verified with a model family may name this extension again
-
-### v0.6.1 - Quieter reForge Console
-
-- Forge Neo works as before
-
-### v0.6.0 - Runs On reForge
-
-- **Works on reForge** - face swap, restore and refine in txt2img and through the API now work on [reForge](https://github.com/Panchovix/stable-diffusion-webui-reForge) (Gradio 6), with the onnxruntime reForge already has and the models folder of your choice (**Settings → Visage → Models folder**, so a Forge Neo install can share its models)
-- **Refine no longer fails silently on reForge** - the refine pass came out as the plain swap there; it now blends the new face into the scene as it does on Forge Neo
-- **The infotext tells the truth** - when a refine fails, the picture's generation info no longer says it was refined
-- Forge Neo works as before
+- **Refine works with "Enable Reference" on** - with this Forge Neo option on and no edit LoRA, the refined face came out soft and reddish on Krea 2 and Anima. The refine is now a normal img2img on both, and on Moss-Image, whether the option is on or off ([#3](https://github.com/eduardoabreu81/visage-forge-neo/issues/3), thanks to [@SirDuffy](https://github.com/SirDuffy))
+- **Your settings stay as they are** - Visage does not change the option, and image edits made with it work as before
+- **Normal img2img still follows the option** - for img2img without an edit LoRA, turn it off in Settings > Stable Diffusion
 
 Full version history: [Changelog](https://github.com/eduardoabreu81/visage-forge-neo/wiki/Changelog) on the wiki.
 
